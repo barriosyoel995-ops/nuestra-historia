@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Historia 🩵</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crimson: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            200: '#fecaca',
+                            300: '#fca5a5',
+                            400: '#f87171',
+                            500: '#ef4444',
+                            600: '#b91c1c',
+                            700: '#991b1b',
+                            800: '#7f1d1d',
+                            900: '#450a0a',
+                        },
+                        cream: '#fffaf5',
+                        wine: '#7f1d1d',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fffaf5;
+            color: #450a0a;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .hero-bg {
+            background: radial-gradient(circle at top right, rgba(254, 202, 202, 0.55), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(153, 27, 27, 0.08), transparent 50%),
+                        #fffaf5;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.85) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-120px) scale(1.35) rotate(18deg);
+            }
+        }
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            font-size: 22px;
+            line-height: 1;
+            animation: floatUp 1.6s ease-out forwards;
+        }
+
+        @keyframes softBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+        .animate-beat {
+            animation: softBeat 2s ease-in-out infinite;
+        }
+
+        .timeline-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.4s ease;
+            opacity: 0;
+        }
+        .timeline-card.open .timeline-content {
+            max-height: 900px;
+            opacity: 1;
+        }
+        .timeline-card.open .chevron-icon {
+            transform: rotate(180deg);
+        }
+        .chevron-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .coupon-ticket {
+            position: relative;
+        }
+        .coupon-ticket::before,
+        .coupon-ticket::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background-color: #fffaf5;
+            border: 1px solid #fecaca;
+            z-index: 10;
+        }
+        .coupon-ticket::before { left: -9px; }
+        .coupon-ticket::after { right: -9px; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-crimson-200 selection:text-crimson-900">
+
+    <!-- Aviso flotante (toast) para errores de almacenamiento o confirmaciones -->
+    <div id="toast-notice" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] sm:max-w-md px-5 py-3 rounded-2xl bg-wine text-white text-xs sm:text-sm font-medium shadow-xl border border-crimson-300/40 text-center transition-all duration-300">
+    </div>
+
+    <!-- Navegación superior -->
+    <nav class="sticky top-0 z-40 backdrop-blur-md bg-cream/85 border-b border-crimson-100/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#inicio" class="font-script text-2xl sm:text-3xl text-crimson-700 hover:text-crimson-800 transition-colors">
+                Nuestra Historia 🩵
+            </a>
+            <div class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-crimson-900/80">
+                <a href="#linea-tiempo" class="hover:text-crimson-600 transition-colors">Fechas</a>
+                <a href="#razones" class="hover:text-crimson-600 transition-colors">Por qué te amo</a>
+                <a href="#cuponera" class="hover:text-crimson-600 transition-colors">Cuponera 🩵</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. PORTADA Y CONTADOR EN VIVO -->
+    <header id="inicio" class="hero-bg relative min-h-[88vh] flex items-center justify-center px-4 py-16 sm:py-24">
+        <div class="max-w-3xl mx-auto text-center w-full">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-crimson-200 text-crimson-700 text-xs font-medium tracking-wider uppercase mb-6 shadow-sm">
+                <span class="animate-beat inline-block">🩵</span>
+                Para ti, mi persona favorita
+            </div>
+
+            <h1 class="font-serif text-5xl sm:text-7xl font-bold text-wine tracking-tight mb-4">
+                Nuestra <span class="font-script text-6xl sm:text-8xl font-normal text-crimson-600">Historia</span> 🩵
+            </h1>
+
+            <p class="text-crimson-900/75 text-base sm:text-lg max-w-xl mx-auto leading-relaxed mb-10">
+                Un pequeño rincón hecho para ti, donde guardo nuestros momentos favoritos, las fechas que nos marcaron y todo lo que aún me falta vivir contigo 🩵.
+            </p>
+
+            <!-- Pestañas del contador -->
+            <div class="inline-flex flex-wrap justify-center p-1 rounded-full bg-white border border-crimson-200/80 shadow-sm mb-8 gap-1">
+                <button id="tab-novios" onclick="switchCounter('novios')" class="px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-crimson-700 text-white shadow-sm cursor-pointer">
+                    Tiempo oficial juntos 🩵
+                </button>
+                <button id="tab-primera" onclick="switchCounter('primera')" class="px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-crimson-800 hover:bg-crimson-50 cursor-pointer">
+                    Desde que nos vimos
+                </button>
+            </div>
+
+            <!-- Tarjeta del contador -->
+            <div class="bg-white/90 backdrop-blur-sm border border-crimson-200/70 rounded-3xl p-6 sm:p-8 shadow-xl shadow-crimson-900/5 max-w-2xl mx-auto">
+                <p id="counter-label" class="text-xs sm:text-sm uppercase tracking-widest text-crimson-600 font-semibold mb-5">
+                    Tiempo oficial contigo (22 de junio de 2026)
+                </p>
+
+                <div class="grid grid-cols-4 gap-2 sm:gap-4">
+                    <div class="bg-crimson-50/80 rounded-2xl p-3 sm:p-4 border border-crimson-100">
+                        <span id="days" class="block font-serif text-2xl sm:text-4xl font-bold text-wine">0</span>
+                        <span class="text-[11px] sm:text-xs text-crimson-700/80 uppercase tracking-wide">Días</span>
+                    </div>
+                    <div class="bg-crimson-50/80 rounded-2xl p-3 sm:p-4 border border-crimson-100">
+                        <span id="hours" class="block font-serif text-2xl sm:text-4xl font-bold text-wine">00</span>
+                        <span class="text-[11px] sm:text-xs text-crimson-700/80 uppercase tracking-wide">Horas</span>
+                    </div>
+                    <div class="bg-crimson-50/80 rounded-2xl p-3 sm:p-4 border border-crimson-100">
+                        <span id="minutes" class="block font-serif text-2xl sm:text-4xl font-bold text-wine">00</span>
+                        <span class="text-[11px] sm:text-xs text-crimson-700/80 uppercase tracking-wide">Min</span>
+                    </div>
+                    <div class="bg-crimson-50/80 rounded-2xl p-3 sm:p-4 border border-crimson-100">
+                        <span id="seconds" class="block font-serif text-2xl sm:text-4xl font-bold text-crimson-600">00</span>
+                        <span class="text-[11px] sm:text-xs text-crimson-700/80 uppercase tracking-wide">Seg</span>
+                    </div>
+                </div>
+
+                <p id="counter-subnote" class="mt-5 text-xs text-crimson-900/60 italic">
+                    Y contando cada segundo contigo 🩵
+                </p>
+            </div>
+
+            <a href="#linea-tiempo" class="inline-flex flex-col items-center gap-1 mt-12 text-crimson-600/80 hover:text-crimson-700 transition-colors">
+                <span class="text-xs font-medium uppercase tracking-widest">Descubre nuestras fechas</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 animate-bounce"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. LÍNEA DE TIEMPO INTERACTIVA -->
+    <section id="linea-tiempo" class="py-20 px-4 sm:px-6 max-w-4xl mx-auto">
+        <div class="text-center mb-14 reveal">
+            <span class="text-crimson-600 font-medium text-xs uppercase tracking-[0.2em]">Nuestros Capítulos 🩵</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wine mt-2">Fechas que no olvido contigo</h2>
+            <p class="text-sm text-crimson-900/70 mt-3 max-w-md mx-auto">
+                Toca cada tarjeta para abrir tu mensaje especial y ver nuestra foto. Si no carga alguna imagen en la vista previa, puedes subirla con el botón <strong>"Subir foto 🩵"</strong> y cambiarla o quitarla cuando quieras.
+            </p>
+        </div>
+
+        <div class="relative">
+            <div class="absolute left-5 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-crimson-200 via-crimson-500 to-crimson-200"></div>
+
+            <div id="timeline-container" class="space-y-8 sm:space-y-12">
+                <!-- Se renderiza con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. RAZONES POR LAS QUE TE AMO -->
+    <section id="razones" class="py-20 px-4 bg-gradient-to-b from-crimson-50/70 to-cream border-t border-crimson-100">
+        <div class="max-w-2xl mx-auto text-center reveal">
+            <div class="w-14 h-14 mx-auto rounded-full bg-white border border-crimson-200 shadow-sm flex items-center justify-center mb-6">
+                <i data-lucide="sparkles" class="w-6 h-6 text-crimson-600"></i>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wine mb-3">
+                Razones por las que te amo 🩵
+            </h2>
+            <p class="text-sm sm:text-base text-crimson-900/70 mb-8">
+                Cada vez que quieras recordar lo especial que eres para mí, presiona el botón.
+            </p>
+
+            <div class="min-h-[140px] flex items-center justify-center bg-white rounded-3xl border border-crimson-200/80 shadow-lg shadow-crimson-900/5 p-6 sm:p-8 mb-8 relative overflow-hidden">
+                <span class="font-serif text-6xl text-crimson-100 absolute top-2 left-4 select-none">“</span>
+                <p id="reason-text" class="font-serif italic text-lg sm:text-xl text-wine relative z-10 transition-opacity duration-300">
+                    Presiona el botón de abajo para leer un mensaje pensado solo para ti 🩵
+                </p>
+                <span class="font-serif text-6xl text-crimson-100 absolute bottom-[-12px] right-4 select-none">”</span>
+            </div>
+
+            <button id="love-btn" onclick="showRandomReason(event)" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-crimson-700 hover:bg-crimson-800 active:scale-95 text-white font-medium shadow-lg shadow-crimson-700/25 transition-all cursor-pointer">
+                <span>Dame una razón 🩵</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- 4. CUPONERA DIGITAL -->
+    <section id="cuponera" class="py-20 px-4 sm:px-6 max-w-4xl mx-auto border-t border-crimson-100">
+        <div class="text-center mb-12 reveal">
+            <span class="text-crimson-600 font-medium text-xs uppercase tracking-[0.2em]">Detalles para ti 🩵</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wine mt-2">Tu cuponera especial 🩵</h2>
+            <p class="text-sm text-crimson-900/70 mt-3 max-w-md mx-auto">
+                Canjea cualquiera de estos vales cuando te provoque. Quedarán guardados en este dispositivo para que siempre veas cuáles ya usaste 🩵.
+            </p>
+        </div>
+
+        <div id="coupons-container" class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+            <!-- Se renderiza con JavaScript -->
+        </div>
+
+        <div class="text-center mt-8">
+            <button onclick="resetCoupons()" class="text-xs text-crimson-700/70 hover:text-crimson-800 underline underline-offset-4 transition-colors cursor-pointer">
+                Reiniciar cuponera
+            </button>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="py-10 text-center border-t border-crimson-100 bg-white/60">
+        <p class="font-script text-3xl text-crimson-700 mb-1">Hecho con todo mi amor para ti 🩵</p>
+        <p class="text-xs text-crimson-900/60">Nuestra historia apenas comienza • 2026</p>
+    </footer>
+
+    <script>
+        /* =========================================================
+           1. UTILIDAD DE AVISOS (SIN ALERT)
+           ========================================================= */
+        let toastTimer = null;
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast-notice');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.remove('hidden', 'bg-wine', 'bg-crimson-800');
+            toast.classList.add(isError ? 'bg-crimson-800' : 'bg-wine');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        /* =========================================================
+           2. DATOS DE FECHAS, FRASES Y CUPONES
+           ========================================================= */
+        const DATE_NOVIOS = new Date(2026, 5, 22, 0, 0, 0);      // 22 de junio de 2026
+        const DATE_PRIMERA_VEZ = new Date(2026, 4, 12, 0, 0, 0); // 12 de mayo de 2026
+
+        const PHOTO_STORAGE_KEY = 'nuestra_historia_fotos_v1';
+        const COUPON_STORAGE_KEY = 'nuestra_historia_cupones_v1';
+
+        const timelineEvents = [
+            {
+                id: "primera-vez",
+                date: "12 de mayo de 2026",
+                title: "El día en que nos vimos por primera vez 🩵",
+                icon: "sparkles",
+                featured: false,
+                message: "Ese día todo empezó a cambiar para mejor. Desde el primer momento en que te vi, supe que había algo muy especial en ti 🩵.",
+                imageUrl: "1000725076.jpg"
+            },
+            {
+                id: "tu-cita-favorita",
+                date: "12 de mayo de 2026",
+                title: "Tu cita favorita 🩵",
+                icon: "heart-handshake",
+                featured: true,
+                badge: "Tu favorita",
+                message: "Jugamos Pool, me ganaste comimos helado, nos divertimos mucho 🩵",
+                imageUrl: "1000725076.jpg"
+            },
+            {
+                id: "piscina",
+                date: "24 de mayo de 2026",
+                title: "Nuestra primera vez en una piscina 🩵",
+                icon: "waves",
+                featured: false,
+                message: "Risas, agua y un día diferente contigo que se convirtió en uno de nuestros recuerdos más divertidos y bonitos 🩵.",
+                imageUrl: "1000453859.jpg"
+            },
+            {
+                id: "novios",
+                date: "22 de junio de 2026",
+                title: "Cuando nos hicimos novios 🩵",
+                icon: "heart",
+                featured: true,
+                badge: "Inicio oficial",
+                message: "El día en que decidimos caminar juntos de manera oficial. Gracias por elegirme y por hacer cada día mucho más bonito a tu lado 🩵.",
+                imageUrl: "1000487917.jpg"
+            },
+            {
+                id: "mi-cita-favorita",
+                date: "22 de julio de 2026",
+                title: "Mi cita favorita 🩵",
+                icon: "star",
+                featured: true,
+                badge: "Mi favorita",
+                message: "Sin duda mi día favorito contigo. Cada detalle, tu sonrisa y el tiempo que compartí a tu lado se quedaron grabados para siempre en mi corazón 🩵.",
+                imageUrl: "1000530347.jpg"
+            },
+            {
+                id: "salida-nocturna",
+                date: "29 de agosto de 2026",
+                title: "Nuestra primera salida nocturna 🩵",
+                icon: "moon",
+                featured: true,
+                badge: "Noche especial",
+                message: "Una noche diferente, buena vibra y el placer de disfrutar contigo hasta tarde creando nuevos recuerdos juntos 🩵.",
+                imageUrl: "1000581885.jpg"
+            }
+        ];
+
+        const loveReasons = [
+            "Me encanta cómo tu sonrisa puede cambiar por completo un día difícil 🩵.",
+            "Porque incluso en los planes más simples, contigo todo se siente especial.",
+            "Por la forma en que me escuchas y me haces sentir en casa 🩵.",
+            "Porque te ves increíble de rojo (y en cualquier color, la verdad).",
+            "Me fascina tu forma de reír y cómo me haces reír sin intentarlo 🩵.",
+            "Por cada pequeño detalle tuyo que me recuerda la suerte que tengo de tenerte.",
+            "Porque contigo aprendí que el tiempo vuela cuando estoy con la persona correcta 🩵.",
+            "Por tu cariño, tu paciencia y la paz que me das cuando estoy contigo.",
+            "Porque tú eres mi lugar favorito al que siempre quiero volver 🩵."
+        ];
+
+        const coupons = [
+            {
+                id: "cena-sorpresa",
+                title: "Vale por una cena sorpresa 🩵",
+                description: "Yo me encargo del lugar, la comida y los detalles para ti.",
+                icon: "utensils"
+            },
+            {
+                id: "masaje",
+                title: "Vale por un masaje sin quejas 🩵",
+                description: "Un masaje largo y relajante hecho con todo el cariño para ti.",
+                icon: "heart-handshake"
+            },
+            {
+                id: "pelicula",
+                title: "Vale por elegir la película 🩵",
+                description: "Tú decides qué vemos, sin discusiones y con snacks incluidos.",
+                icon: "film"
+            },
+            {
+                id: "postre",
+                title: "Vale por tu postre favorito 🩵",
+                description: "Helado, torta o lo que te provoque para consentirte.",
+                icon: "ice-cream-cone"
+            },
+            {
+                id: "mimos",
+                title: "Vale por un día de mimos y abrazos 🩵",
+                description: "Tiempo dedicado por completo a ti, muchos abrazos y cero prisas.",
+                icon: "sparkles"
+            }
+        ];
+
+        /* =========================================================
+           3. FOTOS GUARDADAS EN LOCALSTORAGE (SEGURO CON TRY/CATCH)
+           ========================================================= */
+        function getSavedPhotos() {
+            try {
+                const raw = localStorage.getItem(PHOTO_STORAGE_KEY);
+                if (!raw) return {};
+                const parsed = JSON.parse(raw);
+                return (parsed && typeof parsed === 'object') ? parsed : {};
+            } catch (e) {
+                console.warn('No se pudieron leer las fotos guardadas:', e);
+                return {};
+            }
+        }
+
+        function savePhotoForEvent(eventId, dataUrl) {
+            try {
+                const photos = getSavedPhotos();
+                photos[eventId] = dataUrl;
+                localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(photos));
+                showToast('Foto guardada correctamente 🩵');
+                return true;
+            } catch (e) {
+                console.warn('No se pudo guardar la imagen en localStorage:', e);
+                showToast('Esta imagen es muy pesada para guardarla en el celular. Prueba con una foto más ligera 🩵.', true);
+                return false;
+            }
+        }
+
+        function removePhotoForEvent(event, eventId) {
+            if (event) event.stopPropagation();
+            try {
+                const photos = getSavedPhotos();
+                delete photos[eventId];
+                localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(photos));
+                showToast('Foto eliminada. Puedes subir otra cuando quieras 🩵.');
+            } catch (e) {
+                console.warn('No se pudo quitar la imagen de localStorage:', e);
+                showToast('No se pudo actualizar el almacenamiento del navegador.', true);
+            }
+            renderTimeline(true);
+        }
+
+        function triggerPhotoInput(event, eventId) {
+            if (event) event.stopPropagation();
+            const input = document.getElementById(`photo-input-${eventId}`);
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function handlePhotoUpload(event, eventId) {
+            if (event) event.stopPropagation();
+            const input = event.target;
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            if (!file.type || !file.type.startsWith('image/')) {
+                input.value = '';
+                showToast('Por favor selecciona un archivo de imagen válido 🩵.', true);
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target && e.target.result;
+                if (typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
+                    savePhotoForEvent(eventId, dataUrl);
+                } else {
+                    showToast('No se pudo leer la imagen seleccionada 🩵.', true);
+                }
+                input.value = '';
+                renderTimeline(true);
+            };
+            reader.onerror = function() {
+                input.value = '';
+                showToast('Ocurrió un error al cargar la imagen 🩵.', true);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderPhotoUploadFallback(eventId, fileName) {
+            return `
+                <div class="mt-4 w-full rounded-2xl border-2 border-dashed border-crimson-300 bg-crimson-50/70 p-5 text-center flex flex-col items-center justify-center gap-2.5" onclick="event.stopPropagation()">
+                    <div class="w-10 h-10 rounded-full bg-white text-crimson-600 flex items-center justify-center shadow-sm border border-crimson-100">
+                        <i data-lucide="image-plus" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-wine">Vista previa sin archivo local</p>
+                        <p class="text-[11px] text-crimson-800/75 mt-0.5">Archivo esperado: <code class="px-1.5 py-0.5 rounded bg-white border border-crimson-200 font-mono text-[10px]">${fileName}</code></p>
+                    </div>
+                    <button type="button" onclick="triggerPhotoInput(event, '${eventId}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-crimson-700 hover:bg-crimson-800 active:scale-95 text-white text-xs font-medium cursor-pointer shadow-sm transition-all">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        Subir foto 🩵
+                    </button>
+                </div>
+            `;
+        }
+
+        function handleImgError(imgEl, eventId, fileName) {
+            const container = imgEl.parentElement;
+            if (!container) return;
+            container.innerHTML = renderPhotoUploadFallback(eventId, fileName);
+            if (window.lucide) lucide.createIcons();
+        }
+
+        /* =========================================================
+           4. CONTADOR EN VIVO
+           ========================================================= */
+        let currentCounterMode = 'novios';
+
+        function switchCounter(mode) {
+            currentCounterMode = mode;
+            const tabNovios = document.getElementById('tab-novios');
+            const tabPrimera = document.getElementById('tab-primera');
+            const label = document.getElementById('counter-label');
+            const subnote = document.getElementById('counter-subnote');
+
+            if (mode === 'novios') {
+                tabNovios.className = "px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-crimson-700 text-white shadow-sm cursor-pointer";
+                tabPrimera.className = "px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-crimson-800 hover:bg-crimson-50 cursor-pointer";
+                label.textContent = "Tiempo oficial contigo (22 de junio de 2026)";
+                subnote.textContent = "Y contando cada segundo contigo 🩵";
+            } else {
+                tabPrimera.className = "px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-crimson-700 text-white shadow-sm cursor-pointer";
+                tabNovios.className = "px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-crimson-800 hover:bg-crimson-50 cursor-pointer";
+                label.textContent = "Desde que nos vimos por primera vez (12 de mayo de 2026)";
+                subnote.textContent = "Desde el primer instante en que te cruzaste en mi camino 🩵";
+            }
+            updateCounter();
+        }
+
+        function updateCounter() {
+            const targetDate = currentCounterMode === 'novios' ? DATE_NOVIOS : DATE_PRIMERA_VEZ;
+            const now = new Date();
+            let diff = Math.floor((now - targetDate) / 1000);
+
+            if (diff < 0) diff = 0;
+
+            const days = Math.floor(diff / (3600 * 24));
+            const hours = Math.floor((diff % (3600 * 24)) / 3600);
+            const minutes = Math.floor((diff % 3600) / 60);
+            const seconds = diff % 60;
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        /* =========================================================
+           5. RENDERIZAR LÍNEA DE TIEMPO
+           ========================================================= */
+        function renderTimeline(preserveOpen = false) {
+            const container = document.getElementById('timeline-container');
+            if (!container) return;
+
+            const openIds = new Set();
+            if (preserveOpen) {
+                container.querySelectorAll('.timeline-card.open').forEach(el => {
+                    const id = el.getAttribute('data-id');
+                    if (id) openIds.add(id);
+                });
+            }
+
+            const savedPhotos = getSavedPhotos();
+            container.innerHTML = '';
+
+            timelineEvents.forEach((item, index) => {
+                const isLeft = index % 2 === 0;
+                const badgeHTML = item.featured && item.badge
+                    ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-crimson-100 text-crimson-700 border border-crimson-200 mb-2">${item.badge}</span>`
+                    : '';
+
+                const savedSrc = savedPhotos[item.id];
+                const isValidSaved = typeof savedSrc === 'string' && savedSrc.startsWith('data:image/');
+                const photoSrc = isValidSaved ? savedSrc : item.imageUrl;
+                const isOpen = openIds.has(item.id);
+
+                const photoActionsHTML = isValidSaved
+                    ? `
+                        <div class="mt-3 flex flex-wrap items-center justify-end gap-2" onclick="event.stopPropagation()">
+                            <button type="button" onclick="triggerPhotoInput(event, '${item.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-crimson-700 hover:bg-crimson-800 active:scale-95 text-white text-xs font-medium shadow-sm transition-all cursor-pointer">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                Cambiar foto 🩵
+                            </button>
+                            <button type="button" onclick="removePhotoForEvent(event, '${item.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-crimson-50 text-crimson-700 border border-crimson-200 text-xs font-medium transition-all cursor-pointer">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                Quitar foto
+                            </button>
+                        </div>
+                    `
+                    : '';
+
+                const card = document.createElement('div');
+                card.className = `relative flex items-start md:items-center reveal active ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}`;
+
+                card.innerHTML = `
+                    <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white border-2 ${item.featured ? 'border-crimson-600 shadow-md shadow-crimson-200' : 'border-crimson-300'} flex items-center justify-center z-10 text-crimson-600">
+                        <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+                    </div>
+
+                    <div class="ml-14 md:ml-0 md:w-[calc(50%-2.5rem)] w-full">
+                        <div data-id="${item.id}" class="timeline-card ${isOpen ? 'open' : ''} bg-white rounded-2xl p-5 border ${item.featured ? 'border-crimson-300 shadow-lg shadow-crimson-900/5' : 'border-crimson-100 shadow-sm'} hover:shadow-md transition-all cursor-pointer" onclick="this.classList.toggle('open')">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    ${badgeHTML}
+                                    <p class="text-xs font-semibold text-crimson-600 uppercase tracking-wider">${item.date}</p>
+                                    <h3 class="font-serif text-lg sm:text-xl font-bold text-wine mt-1">${item.title}</h3>
+                                </div>
+                                <i data-lucide="chevron-down" class="chevron-icon w-5 h-5 text-crimson-400 shrink-0 mt-1"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <p class="text-sm text-crimson-900/80 leading-relaxed mt-3 pt-3 border-t border-crimson-100">
+                                    ${item.message}
+                                </p>
+                                <input id="photo-input-${item.id}" type="file" accept="image/*" class="hidden" onclick="event.stopPropagation()" onchange="handlePhotoUpload(event, '${item.id}')">
+                                <div class="photo-slot">
+                                    <img
+                                        src="${photoSrc}"
+                                        alt="${item.title}"
+                                        class="w-full h-64 sm:h-72 object-cover object-center rounded-2xl border border-crimson-100 shadow-sm mt-4"
+                                        onerror="handleImgError(this, '${item.id}', '${item.imageUrl}')"
+                                    >
+                                </div>
+                                ${photoActionsHTML}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        /* =========================================================
+           6. RAZONES ALEATORIAS + CORAZONES FLOTANTES (🩵 y ❤️)
+           ========================================================= */
+        let lastReasonIndex = -1;
+
+        function showRandomReason(event) {
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * loveReasons.length);
+            } while (idx === lastReasonIndex && loveReasons.length > 1);
+            lastReasonIndex = idx;
+
+            const textEl = document.getElementById('reason-text');
+            textEl.style.opacity = 0;
+
+            setTimeout(() => {
+                textEl.textContent = loveReasons[idx];
+                textEl.style.opacity = 1;
+            }, 220);
+
+            spawnHearts(event);
+        }
+
+        function spawnHearts(event) {
+            const btn = event.currentTarget;
+            const rect = btn.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const emojis = ['🩵', '❤️', '🩵', '❤️', '🩵', '❤️'];
+
+            for (let i = 0; i < 6; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = emojis[i % emojis.length];
+                heart.style.left = `${centerX + (Math.random() - 0.5) * 90}px`;
+                heart.style.top = `${centerY + (Math.random() - 0.5) * 20}px`;
+                heart.style.animationDuration = `${1.1 + Math.random() * 0.7}s`;
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 1900);
+            }
+        }
+
+        /* =========================================================
+           7. CUPONERA DIGITAL (SEGURO CON TRY/CATCH)
+           ========================================================= */
+        function getRedeemedCoupons() {
+            try {
+                const raw = localStorage.getItem(COUPON_STORAGE_KEY);
+                if (!raw) return {};
+                const parsed = JSON.parse(raw);
+                return (parsed && typeof parsed === 'object') ? parsed : {};
+            } catch (e) {
+                console.warn('No se pudo leer la cuponera:', e);
+                return {};
+            }
+        }
+
+        function saveRedeemedCoupons(data) {
+            try {
+                localStorage.setItem(COUPON_STORAGE_KEY, JSON.stringify(data));
+            } catch (e) {
+                console.warn('No se pudo guardar la cuponera:', e);
+                showToast('No se pudo guardar el estado del cupón en este navegador 🩵.', true);
+            }
+        }
+
+        function redeemCoupon(couponId) {
+            const redeemed = getRedeemedCoupons();
+            if (redeemed[couponId]) return;
+            const now = new Date();
+            redeemed[couponId] = now.toLocaleDateString('es-ES', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric'
+            });
+            saveRedeemedCoupons(redeemed);
+            renderCoupons();
+            showToast('¡Cupón canjeado! Disfrútalo mucho 🩵');
+        }
+
+        function resetCoupons() {
+            try {
+                localStorage.removeItem(COUPON_STORAGE_KEY);
+                showToast('Cuponera reiniciada 🩵');
+            } catch (e) {
+                console.warn('No se pudo reiniciar la cuponera:', e);
+            }
+            renderCoupons();
+        }
+
+        function renderCoupons() {
+            const container = document.getElementById('coupons-container');
+            if (!container) return;
+
+            const redeemed = getRedeemedCoupons();
+            container.innerHTML = '';
+
+            coupons.forEach(coupon => {
+                const usedDate = redeemed[coupon.id];
+                const isUsed = Boolean(usedDate);
+
+                const card = document.createElement('div');
+                card.className = `coupon-ticket rounded-2xl border p-5 sm:p-6 transition-all ${
+                    isUsed
+                        ? 'bg-crimson-50/50 border-crimson-200/70 opacity-80'
+                        : 'bg-white border-crimson-200 shadow-md shadow-crimson-900/5 hover:shadow-lg'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${
+                            isUsed ? 'bg-crimson-100 text-crimson-400' : 'bg-crimson-50 text-crimson-700 border border-crimson-100'
+                        }">
+                            <i data-lucide="${coupon.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="font-serif text-lg font-bold ${isUsed ? 'text-crimson-800/70 line-through' : 'text-wine'}">
+                                ${coupon.title}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-crimson-900/70 mt-1 leading-relaxed">
+                                ${coupon.description}
+                            </p>
+                            <div class="mt-4 pt-3 border-t border-dashed border-crimson-200 flex items-center justify-between gap-2">
+                                ${isUsed
+                                    ? `<span class="inline-flex items-center gap-1.5 text-xs font-semibold text-crimson-700">
+                                           <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                           Canjeado el ${usedDate}
+                                       </span>`
+                                    : `<span class="text-[11px] font-medium uppercase tracking-wider text-crimson-600">Disponible</span>
+                                       <button onclick="redeemCoupon('${coupon.id}')" class="px-4 py-1.5 rounded-full bg-crimson-700 hover:bg-crimson-800 active:scale-95 text-white text-xs font-medium shadow-sm transition-all cursor-pointer">
+                                           Canjear 🩵
+                                       </button>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        /* =========================================================
+           8. SCROLL REVEAL E INICIALIZACIÓN
+           ========================================================= */
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTimeline();
+            renderCoupons();
+            updateCounter();
+            setInterval(updateCounter, 1000);
+            if (window.lucide) lucide.createIcons();
+            initScrollReveal();
+        });
+    </script>
+</body>
+</html>
